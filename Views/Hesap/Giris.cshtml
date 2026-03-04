@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <h3 class="text-center mb-4">🎬 Giriş Yap</h3>
+
+                    @if (ViewBag.Hata != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Hata</div>
+                    }
+
+                    <form method="post" action="/Hesap/Giris">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Şifre</label>
+                            <input type="password" name="sifre" class="form-control" required/>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+                    </form>
+
+                    <p class="text-center mt-3">
+                        Hesabın yok mu? <a href="/Hesap/Kayit">Kayıt Ol</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

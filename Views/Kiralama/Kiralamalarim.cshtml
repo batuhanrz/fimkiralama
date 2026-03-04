@@ -1,0 +1,53 @@
+@model List<FilmKiralama.Models.Kiralama>
+@{
+    ViewData["Title"] = "Kiralamalarım";
+}
+
+<div class="container mt-4">
+    <h2>🎬 Kiralamalarım</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info mt-3">
+            Henüz hiç film kiralamamışsınız. 
+            <a href="/Film">Film listesine git</a>
+        </div>
+    }
+    else
+    {
+        <div class="row mt-3">
+            @foreach (var k in Model)
+            {
+                var kalanGun = (k.BitisTarihi - DateTime.UtcNow).Days;
+                var sureDoldu = kalanGun < 0;
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm @(sureDoldu ? "border-danger" : "border-success")">
+                        <div class="card-body">
+                            <h5 class="card-title">@k.Film?.Baslik</h5>
+                            <p class="text-muted mb-1">@k.Film?.Tur • @k.Film?.Yil</p>
+                            <hr/>
+                            <p class="mb-1">
+                                <small>📅 Başlangıç: @k.BaslangicTarihi.ToLocalTime().ToString("dd.MM.yyyy")</small>
+                            </p>
+                            <p class="mb-1">
+                                <small>⏰ Bitiş: @k.BitisTarihi.ToLocalTime().ToString("dd.MM.yyyy")</small>
+                            </p>
+                            <div class="mt-2">
+                                @if (sureDoldu)
+                                {
+                                    <span class="badge bg-danger">Süresi Doldu</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">@kalanGun gün kaldı</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+

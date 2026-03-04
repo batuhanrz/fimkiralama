@@ -1,0 +1,44 @@
+@model FilmKiralama.Models.Film
+@{
+    ViewData["Title"] = Model.Baslik;
+}
+
+<div class="container mt-4">
+    <a href="/Film" class="btn btn-secondary mb-3">← Geri Dön</a>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <h2 class="card-title">@Model.Baslik</h2>
+            <p class="text-muted">@Model.Tur • @Model.Yil</p>
+            <hr/>
+            <p>@Model.Aciklama</p>
+
+            <div class="d-flex gap-3 align-items-center mt-3">
+                <span class="fs-5 text-success fw-bold">₺@Model.GunlukFiyat / gün</span>
+                <span class="badge @(Model.Stok > 0 ? "bg-success" : "bg-danger") fs-6">
+                    @(Model.Stok > 0 ? $"Stok: {Model.Stok}" : "Stok Yok")
+                </span>
+            </div>
+@if (TempData["Hata"] != null)
+{
+    <div class="alert alert-danger mt-3">@TempData["Hata"]</div>
+}
+@if (TempData["Basari"] != null)
+{
+    <div class="alert alert-success mt-3">@TempData["Basari"]</div>
+}
+
+@if (Model.Stok > 0)
+{
+    <form method="post" action="/Kiralama/Kirala">
+        <input type="hidden" name="filmId" value="@Model.Id"/>
+        <button type="submit" class="btn btn-primary mt-3">🎬 Kirala (3 Gün)</button>
+    </form>
+}
+else
+{
+    <button class="btn btn-secondary mt-3" disabled>Stok Yok</button>
+}
+        </div>
+    </div>
+</div>

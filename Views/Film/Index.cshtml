@@ -1,0 +1,41 @@
+@model List<FilmKiralama.Models.Film>
+@{
+    ViewData["Title"] = "Filmler";
+}
+
+<div class="container mt-4">
+    <h2>🎬 Film Listesi</h2>
+
+    <!-- Arama Kutusu -->
+    <form method="get" action="/Film" class="my-3">
+        <div class="input-group">
+            <input type="text" name="ara" value="@ViewBag.Ara" 
+                   class="form-control" placeholder="Film adı veya tür ara..."/>
+            <button class="btn btn-primary" type="submit">Ara</button>
+            <a href="/Film" class="btn btn-secondary">Temizle</a>
+        </div>
+    </form>
+
+    <!-- Film Kartları -->
+    <div class="row">
+        @foreach (var film in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@film.Baslik</h5>
+                        <p class="card-text text-muted">@film.Tur • @film.Yil</p>
+                        <p class="card-text">@film.Aciklama</p>
+                    </div>
+                    <div class="card-footer d-flex justify-content-between align-items-center">
+                        <span class="text-success fw-bold">₺@film.GunlukFiyat / gün</span>
+                        <span class="badge @(film.Stok > 0 ? "bg-success" : "bg-danger")">
+                            @(film.Stok > 0 ? $"Stok: {film.Stok}" : "Stok Yok")
+                        </span>
+                        <a href="/Film/Detay/@film.Id" class="btn btn-sm btn-outline-primary">Detay</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
